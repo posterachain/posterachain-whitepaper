@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PosteraChain research whitepaper — an EVM-compatible Layer 1 initiative exploring post-quantum security.">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>PosteraChain — Whitepaper</title>
+  <style>
+    :root{--bg:#f7f8fa;--paper:#fff;--ink:#15191f;--muted:#68717d;--line:#e6e9ee;--soft:#f0f2f5;--accent:#202833;--max:1180px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:96px}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}a:hover{color:#5a6573}
+    .topbar{height:68px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+    .topinner{max-width:var(--max);height:100%;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.04em;font-size:18px}
+    .mark{width:31px;height:31px;border:1.5px solid #252c35;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:17px;line-height:1}
+    .toplinks{display:flex;gap:25px;align-items:center;color:#59616c;font-size:13px}
+    .toplinks a:last-child{padding:8px 13px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+    .layout{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:245px minmax(0,1fr) 190px;gap:42px;padding:42px 24px 100px}
+    aside{position:sticky;top:104px;align-self:start;max-height:calc(100vh - 130px);overflow:auto}
+    .side-label,.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:#929aa5}
+    .side-label{margin:10px 0 13px 10px}
+    .nav a{display:block;padding:7px 10px;border-radius:7px;color:#66707c;font-size:12.5px;line-height:1.45;margin:2px 0}
+    .nav a:hover,.nav a.active{background:#eceff3;color:#171d25}
+    .nav .sub{padding-left:22px;font-size:11.5px}
+    main{min-width:0}
+    .hero{padding:15px 0 37px;border-bottom:1px solid var(--line);margin-bottom:34px}
+    .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #e2e6eb;background:#fff;border-radius:30px;padding:5px 10px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#69727d}
+    .dot{width:6px;height:6px;border-radius:50%;background:#9aa3ad}
+    h1{font-size:clamp(38px,5vw,56px);line-height:1.08;letter-spacing:-.065em;margin:20px 0 15px;font-weight:760}
+    .lead{font-size:17px;color:#626c78;max-width:690px;line-height:1.7}
+    .meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:25px;color:#828b96;font-size:11px}
+    .meta strong{color:#3a424c;font-weight:650}
+    .notice{background:#f0f2f5;border:1px solid #e5e8ec;border-radius:10px;padding:15px 17px;color:#58616c;font-size:12px;line-height:1.65;margin:26px 0}
+    .notice strong{color:#252c35}
+    section{padding:4px 0 28px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+    h2{font-size:25px;line-height:1.25;letter-spacing:-.04em;margin:0 0 15px;font-weight:730}
+    h3{font-size:16px;letter-spacing:-.02em;margin:23px 0 8px}
+    p{margin:0 0 14px;color:#515b67}
+    ul,ol{padding-left:21px;color:#515b67;margin:8px 0 17px}
+    li{padding:3px 0}
+    .callout{border-left:2px solid #87919d;padding:3px 0 3px 15px;margin:19px 0;color:#515b67}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+    .mini{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px}
+    .mini b{display:block;font-size:13px;margin-bottom:5px}
+    .mini span{font-size:12px;color:#6c7580;line-height:1.55;display:block}
+    table{border-collapse:collapse;width:100%;font-size:12px;margin:17px 0 20px;background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+    th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+    th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#727c87;background:#f4f5f7}
+    td{color:#4f5965}tr:last-child td{border-bottom:0}
+    .toc{font-size:11px;color:#77818c}.toc b{display:block;color:#343c46;font-size:11px;margin-bottom:10px}.toc a{display:block;margin:7px 0}
+    .footer{padding:30px 0;color:#929aa4;font-size:11px}
+    .mobile-menu{display:none}
+    .refs li{font-size:12px;overflow-wrap:anywhere}
+    @media(max-width:980px){.layout{grid-template-columns:210px minmax(0,1fr);gap:30px}.toc{display:none}}
+    @media(max-width:700px){.toplinks{display:none}.layout{display:block;padding:25px 19px 70px}.layout aside{display:none}.mobile-menu{display:block;margin-bottom:18px}.mobile-menu select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#343c46}.hero{padding-top:4px}.lead{font-size:15px}.grid{grid-template-columns:1fr}h2{font-size:22px}}
+    @media print{.topbar,aside,.mobile-menu,.toc{display:none!important}.layout{display:block;padding:0;max-width:none}body{background:#fff}.hero{padding-top:0}section{break-inside:avoid}a{text-decoration:none}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topinner">
+    <a class="brand" href="#top"><span class="mark">P</span><span>POSTERA<span style="font-weight:450;color:#89919b">CHAIN</span></span></a>
+    <nav class="toplinks"><a href="#abstract">Whitepaper</a><a href="#technology">Technology</a><a href="#tokenomics">Tokenomics</a><a href="#roadmap">Roadmap</a><a href="#references">References</a></nav>
+  </div>
+</header>
+<div class="layout" id="top">
+  <aside>
+    <div class="side-label">Whitepaper</div>
+    <nav class="nav" id="sideNav">
+      <a href="#abstract">Abstract</a><a href="#introduction">1. Introduction</a><a href="#quantum">2. The Quantum Challenge</a><a href="#cryptography">3. Cryptographic Foundations</a><a href="#vision">4. Vision &amp; Mission</a><a href="#technology">5. Technology Foundation</a><a href="#architecture">6. Network Architecture</a><a href="#consensus">7. Consensus Research</a><a href="#security">8. Security Model</a><a href="#ecosystem">9. Developer Ecosystem</a><a href="#participants">10. Network Participants</a><a href="#token">11. POSTERA Token</a><a href="#tokenomics">12. Tokenomics</a><a href="#roadmap">13. Roadmap</a><a href="#risks">14. Risks &amp; Limitations</a><a href="#conclusion">15. Conclusion</a><a href="#references">References</a><a href="#disclaimer">Disclaimer</a>
+    </nav>
+  </aside>
+  <main>
+    <div class="mobile-menu"><select id="mobileNav" aria-label="Jump to section"><option value="">Jump to section…</option><option value="#abstract">Abstract</option><option value="#introduction">1. Introduction</option><option value="#quantum">2. The Quantum Challenge</option><option value="#cryptography">3. Cryptographic Foundations</option><option value="#vision">4. Vision & Mission</option><option value="#technology">5. Technology Foundation</option><option value="#architecture">6. Network Architecture</option><option value="#consensus">7. Consensus Research</option><option value="#security">8. Security Model</option><option value="#ecosystem">9. Developer Ecosystem</option><option value="#participants">10. Network Participants</option><option value="#token">11. POSTERA Token</option><option value="#tokenomics">12. Tokenomics</option><option value="#roadmap">13. Roadmap</option><option value="#risks">14. Risks & Limitations</option><option value="#conclusion">15. Conclusion</option><option value="#references">References</option><option value="#disclaimer">Disclaimer</option></select></div>
+    <div class="hero">
+      <span class="pill"><span class="dot"></span> Research &amp; Development</span>
+      <h1>PosteraChain<br>Whitepaper</h1>
+      <p class="lead">Exploring an EVM-compatible Layer 1 designed with the long-term transition toward post-quantum cryptography in mind.</p>
+      <div class="meta"><span><strong>Version</strong> 0.1 — Draft</span><span><strong>Target</strong> Q3 2027 TGE</span><span><strong>Document</strong> Technical overview</span></div>
+      <div class="notice"><strong>Research status.</strong> PosteraChain is currently a research and development initiative. The architecture, consensus design, cryptographic integrations and roadmap described here are proposed directions and remain subject to technical validation.</div>
+    </div>
+
+    <section id="abstract"><div class="eyebrow">Overview</div><h2>Abstract</h2>
+      <p>Advances in quantum computing may eventually challenge some cryptographic systems that underpin today’s digital infrastructure. Blockchain networks depend on cryptographic mechanisms for identity, transaction authorization and network integrity. Preparing for a future cryptographic transition is therefore an important long-term design consideration.</p>
+      <p>PosteraChain is a proposed EVM-compatible Layer 1 initiative researching how post-quantum cryptographic standards and crypto-agile design principles could be incorporated into a blockchain architecture. Its research direction includes standardized post-quantum key establishment and digital-signature schemes, while preserving a familiar development environment for Ethereum-compatible applications.</p>
+      <p>This document outlines the project’s motivation, research areas, proposed architecture, ecosystem model, draft token distribution and development targets. It is an introductory research whitepaper, not a final protocol specification.</p>
+    </section>
+
+    <section id="introduction"><div class="eyebrow">01 / Context</div><h2>1. Introduction</h2>
+      <p>Blockchains rely on public-key cryptography, hash functions and distributed consensus to coordinate value and data without a central operator. Their security assumptions must remain dependable over long periods, even as computing capabilities and cryptanalytic techniques evolve.</p>
+      <p>PosteraChain’s objective is to investigate a path toward an EVM-compatible network whose cryptographic components can evolve as standards mature. EVM compatibility is intended to reduce friction for developers and applications, while post-quantum readiness is treated as a research and engineering challenge rather than a marketing claim.</p>
+      <h3>Design principles</h3><ul><li><b>Security by design:</b> evaluate cryptographic choices against recognized standards and transparent threat models.</li><li><b>Compatibility:</b> preserve a familiar smart-contract environment where technically feasible.</li><li><b>Crypto agility:</b> plan for cryptographic components to be upgraded as requirements change.</li><li><b>Transparency:</b> communicate research status, limitations and unresolved design decisions.</li></ul>
+    </section>
+
+    <section id="quantum"><div class="eyebrow">02 / Threat landscape</div><h2>2. The Quantum Computing Challenge</h2>
+      <p>Large-scale, fault-tolerant quantum computers could affect the security assumptions of certain widely used public-key cryptographic systems. Shor’s algorithm is relevant to integer factorization and discrete logarithm problems, which underpin systems such as RSA and elliptic-curve cryptography.</p>
+      <p>Grover’s algorithm can provide a quadratic speedup for unstructured search, which has implications for the security margins of symmetric cryptography and hash functions. These theoretical capabilities do not mean that current blockchain systems are immediately broken; practical risk depends on the scale, reliability and availability of future quantum hardware.</p>
+      <div class="callout">The appropriate response is measured preparation: identify cryptographic dependencies, track standards, plan migration paths and avoid overstating the capabilities of present-day quantum computers.</div>
+    </section>
+
+    <section id="cryptography"><div class="eyebrow">03 / Foundations</div><h2>3. Cryptographic Foundations</h2>
+      <p>Post-quantum cryptography (PQC) refers to cryptographic algorithms designed to resist attacks from both classical and sufficiently capable quantum computers. NIST has standardized an initial set of PQC algorithms, providing an important reference point for implementation and evaluation.</p>
+      <div class="grid"><div class="mini"><b>Key establishment</b><span>Establishing shared secrets between parties. This is distinct from signing blockchain transactions.</span></div><div class="mini"><b>Digital signatures</b><span>Authenticating messages and authorizing actions, including potential transaction-signing workflows.</span></div><div class="mini"><b>Crypto agility</b><span>Supporting controlled replacement or addition of cryptographic algorithms over time.</span></div><div class="mini"><b>Hybrid approaches</b><span>Researching combinations of classical and post-quantum mechanisms during transition periods.</span></div></div>
+    </section>
+
+    <section id="vision"><div class="eyebrow">04 / Direction</div><h2>4. Vision &amp; Mission</h2>
+      <h3>Vision</h3><p>To contribute to blockchain infrastructure that can adapt to the changing cryptographic landscape and support the next generation of decentralized applications.</p>
+      <h3>Mission</h3><ul><li>Research post-quantum cryptographic approaches relevant to blockchain systems.</li><li>Explore an EVM-compatible Layer 1 architecture with long-term cryptographic flexibility.</li><li>Build an open developer and validator ecosystem as the protocol matures.</li><li>Publish technical progress and clearly communicate what has and has not been implemented.</li></ul>
+    </section>
+
+    <section id="technology"><div class="eyebrow">05 / Research areas</div><h2>5. Technology Foundation</h2>
+      <p>PosteraChain’s research will evaluate standardized algorithms and their suitability for different network functions. Selection and integration require performance analysis, implementation review, security testing and protocol-level design.</p>
+      <h3>ML-KEM — FIPS 203</h3><p>Module-Lattice-Based Key-Encapsulation Mechanism is designed to establish a shared secret over a public channel. It may be relevant to secure communication channels and key-establishment workflows. ML-KEM is not a digital-signature algorithm and does not itself authorize transactions.</p>
+      <h3>ML-DSA — FIPS 204</h3><p>Module-Lattice-Based Digital Signature Algorithm provides a standardized post-quantum signature scheme. Its potential use in account authorization or transaction-signing designs requires careful evaluation of signature sizes, verification cost, wallet support and protocol compatibility.</p>
+      <h3>SLH-DSA — FIPS 205</h3><p>Stateless Hash-Based Digital Signature Algorithm offers a different cryptographic construction based on hash functions. It may provide an alternative signature family for research, with trade-offs that include signature size and computational cost.</p>
+      <h3>Additional research</h3><p>Further investigation may include hybrid signature strategies, crypto-agility mechanisms and other standardized or emerging schemes. No algorithm should be considered integrated until implementation, review and testing have been completed.</p>
+    </section>
+
+    <section id="architecture"><div class="eyebrow">06 / Proposed design</div><h2>6. Network Architecture</h2>
+      <p>PosteraChain is envisioned as an EVM-compatible Layer 1. The goal is to provide a familiar execution environment for smart contracts and decentralized applications while researching changes needed to support future cryptographic options.</p>
+      <h3>Proposed architectural layers</h3><ol><li><b>Execution layer:</b> EVM-compatible smart-contract execution and transaction processing.</li><li><b>Consensus layer:</b> a custom consensus mechanism currently under research; its final design has not been selected.</li><li><b>Cryptographic layer:</b> modular interfaces for evaluating conventional and post-quantum primitives.</li><li><b>Networking layer:</b> peer-to-peer communication, node discovery and propagation.</li><li><b>Application layer:</b> wallets, developer tools, explorers and decentralized applications as the ecosystem develops.</li></ol>
+      <p>These layers are conceptual. Their interfaces, performance requirements and security boundaries will need to be specified in future technical documentation.</p>
+    </section>
+
+    <section id="consensus"><div class="eyebrow">07 / Network coordination</div><h2>7. Consensus Research</h2>
+      <p>PosteraChain is researching a custom consensus mechanism. The objective is to identify a design that can provide reliable transaction ordering, network liveness and resistance to relevant attacks while remaining practical for validators.</p>
+      <p>Open research questions include validator participation, finality, fault assumptions, network synchrony, incentive alignment, validator rotation and recovery from exceptional conditions. No consensus protocol or performance benchmark is claimed as finalized in this draft.</p>
+    </section>
+
+    <section id="security"><div class="eyebrow">08 / Security approach</div><h2>8. Post-Quantum Security Model</h2>
+      <p>Post-quantum readiness is broader than selecting a single algorithm. It requires mapping cryptographic dependencies across accounts, transactions, validator identity, peer communication, bridges and application interfaces.</p>
+      <h3>Research priorities</h3><ul><li>Inventory cryptographic assumptions and dependencies.</li><li>Evaluate standardized PQC algorithms and implementation libraries.</li><li>Assess key and signature sizes, bandwidth, storage and verification costs.</li><li>Design upgrade and migration mechanisms with clear governance controls.</li><li>Commission independent security reviews before production deployment.</li></ul>
+      <div class="notice"><strong>Important:</strong> PosteraChain does not claim to be quantum-proof or production-secure at this stage. Security properties can only be established through a complete specification, implementation, testing and independent review.</div>
+    </section>
+
+    <section id="ecosystem"><div class="eyebrow">09 / Building</div><h2>9. Smart Contracts &amp; Developer Ecosystem</h2>
+      <p>EVM compatibility is intended to make it easier for developers familiar with Ethereum tooling to explore PosteraChain. Potential ecosystem components include development documentation, test environments, wallets, block explorers, contract deployment tools and community support.</p>
+      <p>These components are planned ecosystem areas, not a representation that a production developer stack is currently available. Tooling and compatibility details will be documented as implementation progresses.</p>
+    </section>
+
+    <section id="participants"><div class="eyebrow">10 / Network roles</div><h2>10. Network Participants</h2>
+      <ul><li><b>Validators:</b> expected to participate in consensus and help maintain network operation, subject to the final protocol design.</li><li><b>Developers:</b> build smart contracts, infrastructure and applications.</li><li><b>Users:</b> interact with network applications and transactions.</li><li><b>Community contributors:</b> support education, feedback, governance research and ecosystem growth.</li></ul>
+      <p>Responsibilities, eligibility requirements and incentives will be defined in later protocol and governance documentation.</p>
+    </section>
+
+    <section id="token"><div class="eyebrow">11 / Utility design</div><h2>11. POSTERA Token</h2>
+      <p>The POSTERA token is proposed as the native ecosystem asset. Its final technical implementation, utility, distribution mechanics and legal treatment remain subject to further design and review.</p>
+      <p>Potential utility areas may include network fees, validator-related incentives, ecosystem participation and community programs. These functions should be treated as proposed until confirmed in the protocol specification.</p>
+    </section>
+
+    <section id="tokenomics"><div class="eyebrow">12 / Distribution draft</div><h2>12. Tokenomics</h2>
+      <p>The current draft proposes a total supply of 1,000,000,000 POSTERA. The allocation below is a planning model and may change following economic, legal and technical review.</p>
+      <table><thead><tr><th>Allocation</th><th>Share</th><th>Tokens</th></tr></thead><tbody>
+        <tr><td>Ecosystem</td><td>30%</td><td>300,000,000</td></tr><tr><td>Validator</td><td>25%</td><td>250,000,000</td></tr><tr><td>Community Incentives</td><td>10%</td><td>100,000,000</td></tr><tr><td>Team</td><td>10%</td><td>100,000,000</td></tr><tr><td>Investor</td><td>10%</td><td>100,000,000</td></tr><tr><td>Airdrop</td><td>5%</td><td>50,000,000</td></tr><tr><td>Liquidity</td><td>5%</td><td>50,000,000</td></tr><tr><td>Marketing</td><td>5%</td><td>50,000,000</td></tr><tr><td><b>Total</b></td><td><b>100%</b></td><td><b>1,000,000,000</b></td></tr>
+      </tbody></table>
+      <p>Detailed vesting schedules, unlock conditions, emission rules and token utility parameters have not been finalized in this draft. They should be published only after internal approval and appropriate review.</p>
+    </section>
+
+    <section id="roadmap"><div class="eyebrow">13 / Development targets</div><h2>13. Roadmap</h2>
+      <div class="grid"><div class="mini"><b>Q4 2026 — Foundation &amp; Research</b><span>Project foundation, technical research, architecture exploration and initial community development.</span></div><div class="mini"><b>Q1 2027 — Architecture &amp; Development</b><span>Protocol architecture refinement, engineering planning and cryptographic evaluation.</span></div><div class="mini"><b>Q2 2027 — Testnet Preparation</b><span>Targeted implementation milestones, internal testing and preparation for a test environment.</span></div><div class="mini"><b>Q3 2027 — Launch Preparation</b><span>Target window for TGE, subject to development progress, readiness and applicable requirements.</span></div></div>
+      <p>Roadmap milestones are targets rather than guarantees. Timing and scope may be adjusted based on research findings, security requirements and execution progress.</p>
+    </section>
+
+    <section id="risks"><div class="eyebrow">14 / Open questions</div><h2>14. Risks &amp; Limitations</h2>
+      <p>Post-quantum blockchain engineering involves unresolved technical and operational trade-offs. Larger signatures and keys can affect transaction size, bandwidth, storage and verification performance. Implementation defects, side-channel vulnerabilities, unsafe upgrades and interoperability issues can undermine otherwise sound cryptographic choices.</p>
+      <p>Other risks include consensus-design complexity, validator economics, developer adoption, regulatory uncertainty, market conditions and schedule changes. The project’s proposed architecture and token model may evolve as these risks are investigated.</p>
+    </section>
+
+    <section id="conclusion"><div class="eyebrow">15 / Closing</div><h2>15. Conclusion</h2>
+      <p>PosteraChain aims to explore how an EVM-compatible Layer 1 can prepare for a changing cryptographic environment. By researching standardized post-quantum algorithms, modular cryptographic design and a transparent development process, the project seeks to contribute to the long-term discussion around resilient blockchain infrastructure.</p>
+      <p>The work ahead is substantial. Technical validation, implementation, testing, independent review and ecosystem development are necessary before any production security claims can be made.</p>
+      <div class="callout"><b>Secure Today. Ready for Tomorrow.</b></div>
+    </section>
+
+    <section id="references"><div class="eyebrow">Sources &amp; standards</div><h2>References</h2>
+      <ol class="refs"><li>NIST, FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM), 2024. <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noreferrer">NIST publication</a>.</li><li>NIST, FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA), 2024. <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noreferrer">NIST publication</a>.</li><li>NIST, FIPS 205 — Stateless Hash-Based Digital Signature Standard (SLH-DSA), 2024. <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noreferrer">NIST publication</a>.</li><li>NIST, IR 8547 — Transition to Post-Quantum Cryptography Standards. <a href="https://csrc.nist.gov/pubs/ir/8547/ipd" target="_blank" rel="noreferrer">NIST publication page</a>.</li><li>Ethereum.org — Ethereum Virtual Machine (EVM) documentation. <a href="https://ethereum.org/en/developers/docs/evm/" target="_blank" rel="noreferrer">Documentation</a>.</li></ol>
+    </section>
+
+    <section id="disclaimer"><div class="eyebrow">Legal &amp; status</div><h2>Disclaimer</h2>
+      <p>This whitepaper is provided for informational and research purposes only. It does not constitute an offer to sell, or a solicitation to buy, any token, security or financial instrument. The project is in a research and development stage; all technical designs, token allocations, utilities and roadmap dates are preliminary and may change.</p>
+      <p>No representation or warranty is made that the proposed network will be completed, launched or achieve any particular performance, security or commercial outcome. Readers should conduct their own independent assessment and seek professional advice where appropriate.</p>
+    </section>
+    <div class="footer">© 2026 PosteraChain. Whitepaper draft v0.1. All project specifications are subject to change.</div>
+  </main>
+  <div class="toc"><b>ON THIS PAGE</b><a href="#abstract">Abstract</a><a href="#technology">Technology foundation</a><a href="#architecture">Architecture</a><a href="#security">Security model</a><a href="#tokenomics">Tokenomics</a><a href="#roadmap">Roadmap</a><a href="#references">References</a></div>
+</div>
+<script>
+  const mobile = document.getElementById('mobileNav');
+  mobile?.addEventListener('change', e => { if(e.target.value) location.hash = e.target.value; });
+  const links = [...document.querySelectorAll('#sideNav a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, {rootMargin:'-18% 0px -72% 0px'});
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
